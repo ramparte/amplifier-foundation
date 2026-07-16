@@ -1,0 +1,6 @@
+{
+  "_comment": "Instruction-surface token budgets (est. tokens = ceil(chars/4)). Checked by tools/check_instruction_budget.py. Budgets ratchet DOWN over time, never up. root = bundle.md + context/*.md (non-recursive) summed; measured 27,025 est. tokens on 2026-02-10, budget = measured + 10% headroom. agents_each applies to every agents/*.md individually unless grandfathered (none currently exceed it).",
+  "root": 29728,
+  "agents_each": 8000,
+  "grandfathered": {}
+}
