@@ -28,3 +28,19 @@ jobs:
 
       - name: Run tests
         run: uv run pytest tests/ -q --tb=short
+
+  instruction-budget:
+    name: Instruction budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Self-test the budget gate
+        run: python3 tools/check_instruction_budget.py --self-test
+
+      - name: Check instruction budgets
+        run: python3 tools/check_instruction_budget.py

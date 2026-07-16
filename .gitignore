@@ -74,3 +74,4 @@ ai_working/tmp
 
 # Guard against accidentally committing a nested clone of this repo
 /amplifier-foundation/
+.next/
