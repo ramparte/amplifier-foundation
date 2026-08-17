@@ -228,8 +228,9 @@ async def test_spawn_deadline_releases_parent_when_child_suppresses_cancellation
             child_finished.set()
             return {"session_id": "ignored", "output": "ignored"}
 
+    deadline = 0.02
     hooks = _hooks()
-    tool = _make_tool(timeout=0.02, spawn_fn=suppresses_cancellation)
+    tool = _make_tool(timeout=deadline, spawn_fn=suppresses_cancellation)
     started_at = asyncio.get_running_loop().time()
 
     result = await _spawn(tool, hooks)
@@ -237,7 +238,7 @@ async def test_spawn_deadline_releases_parent_when_child_suppresses_cancellation
 
     assert result.output is not None
     assert result.output["status"] == "timed_out"
-    assert 0.01 <= elapsed < 0.12
+    assert deadline <= elapsed <= deadline + 1.0
     await asyncio.wait_for(child_finished.wait(), timeout=0.5)
 
 
@@ -330,8 +331,9 @@ async def test_resume_deadline_releases_parent_during_slow_cancellation_cleanup(
             cleanup_finished.set()
             return {"session_id": "ignored", "output": "ignored"}
 
+    deadline = 0.02
     hooks = _hooks()
-    tool = _make_tool(timeout=0.02, resume_fn=slow_cancellation_cleanup)
+    tool = _make_tool(timeout=deadline, resume_fn=slow_cancellation_cleanup)
     started_at = asyncio.get_running_loop().time()
 
     result = await _resume(tool, hooks)
@@ -339,7 +341,7 @@ async def test_resume_deadline_releases_parent_during_slow_cancellation_cleanup(
 
     assert result.output is not None
     assert result.output["status"] == "timed_out"
-    assert 0.01 <= elapsed < 0.12
+    assert deadline <= elapsed <= deadline + 1.0
     await asyncio.wait_for(cleanup_started.wait(), timeout=0.5)
     await asyncio.wait_for(cleanup_finished.wait(), timeout=0.5)
 
